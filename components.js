@@ -25,6 +25,7 @@ export function caseCard(project) {
   const title = card.querySelector('.case-card__title');
   const meta = card.querySelector('.case-card__meta');
   const cover = card.querySelector('.case-card__cover');
+  if (project?.caseId) card.dataset.case = project.caseId;
 
   if (!project) {
     card.classList.add('case-card--placeholder');
@@ -43,7 +44,24 @@ export function caseCard(project) {
     image.src = project.cover;
     image.alt = '';
     image.loading = 'lazy';
-    cover.append(image);
+    if (project.caseId === 'dolci-e-fiori') {
+      const picture = document.createElement('picture');
+      const source = document.createElement('source');
+      source.media = '(max-width: 1000px)';
+      source.srcset = './assets/dolci-e-fiori-story/cover-catalog.png';
+      picture.append(source, image);
+      cover.append(picture);
+    } else cover.append(image);
+  }
+  if (project.caseId === 'if-news') {
+    const responsiveCover = document.createElement('div');
+    responsiveCover.className = 'case-card__adaptive-cover';
+    const label = document.createElement('p');
+    label.textContent = 'IF NEWS / AUTOMATION';
+    const headline = document.createElement('p');
+    headline.textContent = 'RSS → AI → Telegram';
+    responsiveCover.append(label, headline);
+    cover.append(responsiveCover);
   }
   if (project.url) {
     const link = document.createElement('a');

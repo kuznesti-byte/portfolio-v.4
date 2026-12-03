@@ -1,7 +1,7 @@
-import { caseCard, glassButton, setupDialog } from './components.js?v=7';
+import { caseCard, glassButton, setupDialog } from './components.js?v=8';
 import { projects, telegramUrl } from './portfolio-data.js?v=7';
 import { caseStudies, caseUrl } from './case-studies.js?v=7';
-import { setupCaseStudy } from './case-study.js?v=7';
+import { setupCaseStudy } from './case-study.js?v=8';
 
 const home = document.querySelector('#home');
 const catalog = document.querySelector('#cases');
@@ -23,20 +23,27 @@ document.querySelector('#dock-actions').append(
   glassButton('Написать', { dialog: contact, width: 138, variant: 'primary' }),
 );
 document.querySelector('#sidebar-contact-action').append(
-  glassButton('Написать ↗', { dialog: contact, width: 170 }),
+  glassButton('Написать', { dialog: contact, width: 170 }),
 );
 
 const pluralRules = new Intl.PluralRules('ru');
 const countLabels = { one: 'проект', few: 'проекта', many: 'проектов', other: 'проекта' };
 
 function renderCases() {
-  count.textContent = `${projects.length} ${countLabels[pluralRules.select(projects.length)]}`;
+  catalogTitle.textContent = matchMedia('(max-width: 1000px)').matches ? 'Кейсы' : 'Избранные работы';
+  const labels = matchMedia('(max-width: 1000px)').matches
+    ? { one: 'кейс', few: 'кейса', many: 'кейсов', other: 'кейса' } : countLabels;
+  count.textContent = `${projects.length} ${labels[pluralRules.select(projects.length)]}`;
   grid.replaceChildren(...projects.map(project => caseCard({
     ...project,
     url: project.url ?? (project.caseId ? caseUrl(project.caseId) : undefined),
   })));
   results.scrollTop = 0;
 }
+
+matchMedia('(max-width: 1000px)').addEventListener('change', () => {
+  if (!catalog.hidden) renderCases();
+});
 
 let currentStudy;
 
@@ -58,7 +65,7 @@ function renderRoute(moveFocus = false) {
   if (moveFocus) {
     window.scrollTo(0, 0);
     let heading = document.querySelector('#hero-title');
-    if (study) heading = casePage.title;
+    if (study) heading = document.querySelector('.adaptive-case h1') ?? casePage.title;
     else if (showCases) heading = catalogTitle;
     heading.focus({ preventScroll: true });
   }

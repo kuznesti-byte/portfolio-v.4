@@ -1,3 +1,4 @@
+import { setupAdaptiveCase } from './adaptive-case.js?v=8';
 import { caseGallery, createMediaViewer } from './case-media.js?v=4';
 
 function element(tag, className, text) {
@@ -30,6 +31,7 @@ export function setupCaseStudy(view) {
   const sections = view.querySelector('.case-study__sections');
   const viewer = document.querySelector('#case-viewer');
   const openMedia = createMediaViewer(viewer);
+  const renderAdaptive = setupAdaptiveCase(view, openMedia);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const backdrop = view.querySelector('.case-study__backdrop');
   const originalBackdrop = [...backdrop.querySelectorAll('img')].map(image => image.getAttribute('src'));
@@ -80,6 +82,7 @@ export function setupCaseStudy(view) {
   function closeMedia() {
     for (const dialog of [...view.querySelectorAll('dialog[open]')].reverse()) dialog.close();
     if (viewer.open) viewer.close();
+    renderAdaptive(undefined);
   }
 
   function render(study) {
@@ -165,6 +168,7 @@ export function setupCaseStudy(view) {
     scroll.scrollTop = 0;
     top.hidden = true;
     curtain.hidden = reducedMotion.matches;
+    renderAdaptive(study);
   }
 
   return { render, title, closeMedia };

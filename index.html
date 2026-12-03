@@ -12,14 +12,16 @@
   <link rel="stylesheet" href="./responsive.css?v=5">
   <link rel="stylesheet" href="./investfuture-case.css">
   <link rel="stylesheet" href="./if-news-case.css">
-  <script type="module" src="./app.js?v=7"></script>
+  <link rel="stylesheet" href="./adaptive-case-layouts.css?v=8">
+  <link rel="stylesheet" href="./adaptive.css?v=8">
+  <script type="module" src="./app.js?v=8"></script>
 </head>
 <body>
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title">
       <img class="portrait hero__portrait" src="./assets/hero.webp" alt="" width="3840" height="2160" fetchpriority="high">
-      <h1 id="hero-title" class="hero__name" tabindex="-1">Анастасия Кузнецова</h1>
-      <p class="hero__role" lang="en">AI Engineer/Designer</p>
+      <h1 id="hero-title" class="hero__name" tabindex="-1"><span>Анастасия</span> <span>Кузнецова</span></h1>
+      <p class="hero__role" lang="en">AI Engineer / Designer</p>
       <nav class="dock" aria-label="Главное меню">
         <a class="brand" href="#home" aria-label="На главную">
           <img src="./assets/logo.svg" width="39" height="39" alt="">
@@ -42,16 +44,24 @@
       </div>
 
       <aside class="glass catalog__sidebar" aria-label="Навигация по кейсам">
+        <div class="sidebar__header">
         <a class="brand sidebar__brand" href="#home" aria-label="Анастасия Кузнецова — на главную">
           <img src="./assets/logo.svg" width="39" height="39" alt="">
           Анастасия Кузнецова
         </a>
+        <a class="glass-button catalog__home" href="#home">На главную</a>
+        </div>
         <div class="sidebar__contact">
           <p>Есть задача? Давай обсудим.</p>
           <span id="sidebar-contact-action"></span>
         </div>
       </aside>
 
+      <div class="catalog__intro">
+        <p class="catalog__intro-label">ПОРТФОЛИО / КЕЙСЫ</p>
+        <p class="catalog__intro-title">Избранные работы</p>
+        <p class="catalog__intro-description">Продуктовый дизайн, веб-проекты и автоматизация. От структуры до запуска.</p>
+      </div>
       <div class="catalog__results" id="catalog-results">
         <header class="catalog__header">
           <h1 id="catalog-title" tabindex="-1">Избранные работы</h1>
@@ -112,6 +122,7 @@
       <span class="contact__handle">
         <img src="./assets/telegram.svg" width="30" height="26.0841" alt="" draggable="false">
       </span>
+      <span class="contact__adaptive-prompt">Обсудить в Telegram</span>
       <span class="contact__prompt">Потяните, чтобы обсудить →</span>
     </a>
   </dialog>

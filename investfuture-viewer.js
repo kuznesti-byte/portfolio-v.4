@@ -26,14 +26,14 @@ function image(file, alt = '') {
   return node;
 }
 
-function makeViewer() {
+export function makeInvestFutureViewer() {
   const dialog = element('dialog', 'if-viewer');
   const zoom = element('dialog', 'if-viewer if-viewer--zoom');
   const header = element('header', 'if-viewer__header');
   const counter = element('p', 'if-label');
   counter.setAttribute('aria-live', 'polite');
   const title = element('h2');
-  title.id = 'if-viewer-title';
+  title.id = `if-viewer-title-${crypto.randomUUID()}`;
   dialog.setAttribute('aria-labelledby', title.id);
   const identity = element('div');
   identity.append(counter, title);
@@ -74,7 +74,7 @@ function makeViewer() {
   dialog.append(header, layout);
 
   const zoomTitle = element('h2');
-  zoomTitle.id = 'if-zoom-title';
+  zoomTitle.id = `if-zoom-title-${crypto.randomUUID()}`;
   zoom.setAttribute('aria-labelledby', zoomTitle.id);
   const zoomHeader = element('header', 'if-viewer__header');
   const closeZoom = button('Закрыть ×', () => zoom.close());
@@ -188,7 +188,7 @@ export function createInvestFutureBlockRenderer() {
     if (block.type === 'label') return element('p', 'if-label', block.text);
     if (block.type === 'footnote') return element('p', 'if-copy', block.text);
     if (block.type === 'scenario-preview') {
-      viewer = makeViewer();
+      viewer = makeInvestFutureViewer();
       const preview = element('div', 'if-preview');
       const thumbnail = button(undefined, () => open('onboarding'), 'if-preview__screen');
       thumbnail.setAttribute('aria-label', 'Открыть просмотрщик онбординга');
