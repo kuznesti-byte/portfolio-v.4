@@ -42,6 +42,7 @@ export function setupCaseStudy(view) {
     if (event.target === curtain) curtain.hidden = true;
   });
 
+  let studyClass;
   let entries = [];
   let activeEntry;
   let destination;
@@ -83,6 +84,9 @@ export function setupCaseStudy(view) {
 
   function render(study) {
     closeMedia();
+    if (studyClass) view.classList.remove(studyClass);
+    studyClass = study.viewClass;
+    if (studyClass) view.classList.add(studyClass);
     view.classList.toggle('case-study--story', Boolean(study.backdrop));
     const sources = study.backdrop ?? originalBackdrop;
     backgroundLayers.forEach((image, index) => {
@@ -153,7 +157,7 @@ export function setupCaseStudy(view) {
       return listItem;
     }));
     sections.replaceChildren(...rendered.map(entry => entry.section));
-    overview.replaceChildren(caseGallery(study.gallery, { overview: true, open: openMedia }));
+    overview.replaceChildren(study.renderOverview ? study.renderOverview() : caseGallery(study.gallery, { overview: true, open: openMedia }));
     if (study.galleryLink) overview.append(resourceLink(study.galleryLink));
 
     setActive();

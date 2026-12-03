@@ -1,7 +1,7 @@
-import { caseCard, glassButton, setupDialog } from './components.js?v=5';
-import { projects, telegramUrl } from './portfolio-data.js?v=6';
-import { caseStudies, caseUrl } from './case-studies.js?v=6';
-import { setupCaseStudy } from './case-study.js?v=6';
+import { caseCard, glassButton, setupDialog } from './components.js?v=7';
+import { projects, telegramUrl } from './portfolio-data.js?v=7';
+import { caseStudies, caseUrl } from './case-studies.js?v=7';
+import { setupCaseStudy } from './case-study.js?v=7';
 
 const home = document.querySelector('#home');
 const catalog = document.querySelector('#cases');

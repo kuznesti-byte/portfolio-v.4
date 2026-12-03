@@ -1,4 +1,5 @@
-import { dolciCase } from './case-studies.js?v=6';
+import { ifNewsCase } from './if-news-case.js';
+import { dolciCase } from './case-studies.js?v=7';
 import { investFutureCase } from './investfuture-case.js?v=6';
 import { mayaReevesCase } from './maya-reeves-case.js';
 import { inzhirCase } from './inzhir-case.js';
@@ -30,6 +31,14 @@ export const projects = [
     format: inzhirCase.format,
     tools: ['Figma', 'Codex'],
     cover: inzhirCase.gallery[0].src,
+  },
+  {
+    caseId: ifNewsCase.id,
+    category: ifNewsCase.category,
+    title: ifNewsCase.title,
+    format: ifNewsCase.format,
+    tools: ifNewsCase.tools,
+    createCover: ifNewsCase.createCover,
   },
   ...[mayaReevesCase, ...miniCaseStudies].map(({ id, category, title, format, tools, gallery }) => ({
     caseId: id,

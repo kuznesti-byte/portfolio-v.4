@@ -36,7 +36,9 @@ export function caseCard(project) {
 
   title.textContent = project.title;
   meta.textContent = [project.format, ...project.tools].join(' · ');
-  if (project.cover) {
+  if (project.createCover) {
+    cover.append(project.createCover());
+  } else if (project.cover) {
     const image = document.createElement('img');
     image.src = project.cover;
     image.alt = '';
